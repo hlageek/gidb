@@ -1,3 +1,31 @@
+#' The widget a game item shows, checked once
+#'
+#' The name of the type is spelled out here so a typo cannot quietly fall
+#' through to the plain text input, which the module used to do for everything
+#' that was not "integer".
+#'
+#' @param type One of "integer", "character" or "text"; NULL means "character".
+#' @return The type, as given or replaced by "character".
+#' @noRd
+game_item_type <- function(type) {
+  type <- type %||% "character"
+
+  if (
+    !identical(type, "integer") &&
+      !identical(type, "character") &&
+      !identical(type, "text")
+  ) {
+    stop(
+      "type must be \"integer\", \"character\" or \"text\", not \"",
+      as.character(type)[1],
+      "\".",
+      call. = FALSE
+    )
+  }
+
+  type
+}
+
 #' Define the game_item helpers inside the module environment
 #'
 #' @param env Environment to define the helpers in; defaults to the caller,

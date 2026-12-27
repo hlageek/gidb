@@ -71,56 +71,93 @@ load_game_data <- function(pool, gidb_id) {
   result$info$official_url <- game$game_url[1]
 
   # Identifiers - convert empty strings and NA to NULL
-  result$identifiers$moby_id <- if (is.null(game$mobygames_id[1]) || is.na(game$mobygames_id[1]) || game$mobygames_id[1] == "") NULL else game$mobygames_id[1]
-  result$identifiers$id_igdb <- if (is.null(game$igdb_id[1]) || is.na(game$igdb_id[1]) || game$igdb_id[1] == "") NULL else game$igdb_id[1]
-  result$identifiers$steam_id <- if (is.null(game$steam_id[1]) || is.na(game$steam_id[1]) || game$steam_id[1] == "") NULL else game$steam_id[1]
-  result$identifiers$gog_id <- if (is.null(game$gog_id[1]) || is.na(game$gog_id[1]) || game$gog_id[1] == "") NULL else game$gog_id[1]
+  result$identifiers$moby_id <- if (
+    is.null(game$mobygames_id[1]) ||
+      is.na(game$mobygames_id[1]) ||
+      game$mobygames_id[1] == ""
+  ) {
+    NULL
+  } else {
+    game$mobygames_id[1]
+  }
+  result$identifiers$id_igdb <- if (
+    is.null(game$igdb_id[1]) || is.na(game$igdb_id[1]) || game$igdb_id[1] == ""
+  ) {
+    NULL
+  } else {
+    game$igdb_id[1]
+  }
+  result$identifiers$steam_id <- if (
+    is.null(game$steam_id[1]) ||
+      is.na(game$steam_id[1]) ||
+      game$steam_id[1] == ""
+  ) {
+    NULL
+  } else {
+    game$steam_id[1]
+  }
+  result$identifiers$gog_id <- if (
+    is.null(game$gog_id[1]) || is.na(game$gog_id[1]) || game$gog_id[1] == ""
+  ) {
+    NULL
+  } else {
+    game$gog_id[1]
+  }
 
   # Tags - each section has its own error handling
-  result$game_tags <- tryCatch({
-    tags_df <- db_read_game_tags(pool, gidb_id)
-    if (nrow(tags_df) > 0) {
-      purrr::pmap(tags_df, function(tag_value, category_value) {
-        list(name = tag_value, category = category_value)
-      })
-    } else {
+  result$game_tags <- tryCatch(
+    {
+      tags_df <- db_read_game_tags(pool, gidb_id)
+      if (nrow(tags_df) > 0) {
+        purrr::pmap(tags_df, function(tag_id, tag_name, category_name) {
+          list(name = tag_name, category = category_name)
+        })
+      } else {
+        list()
+      }
+    },
+    error = function(e) {
       list()
     }
-  }, error = function(e) {
-    list()
-  })
+  )
 
   # Originators
-  result$originators <- tryCatch({
-    originators_df <- db_read_game_originators(pool, gidb_id)
-    if (nrow(originators_df) > 0) {
-      purrr::pmap(originators_df, function(originator_name, originator_role) {
-        list(name = originator_name, role = originator_role, location = NULL)
-      })
-    } else {
+  result$originators <- tryCatch(
+    {
+      originators_df <- db_read_game_originators(pool, gidb_id)
+      if (nrow(originators_df) > 0) {
+        purrr::pmap(originators_df, function(originator_name, originator_role) {
+          list(name = originator_name, role = originator_role, location = NULL)
+        })
+      } else {
+        list()
+      }
+    },
+    error = function(e) {
       list()
     }
-  }, error = function(e) {
-    list()
-  })
+  )
 
   # Notes - need to query separately
-  result$notes <- tryCatch({
-    notes_query <- glue::glue_sql(
-      "SELECT n.note FROM notes n
+  result$notes <- tryCatch(
+    {
+      notes_query <- glue::glue_sql(
+        "SELECT n.note FROM notes n
        JOIN notes_games_map ngm ON n.note_id = ngm.note_id
        WHERE ngm.gidb_id = {gidb_id}",
-      .con = pool
-    )
-    notes_result <- DBI::dbGetQuery(pool, notes_query)
-    if (nrow(notes_result) > 0) {
-      notes_result$note
-    } else {
+        .con = pool
+      )
+      notes_result <- DBI::dbGetQuery(pool, notes_query)
+      if (nrow(notes_result) > 0) {
+        notes_result$note
+      } else {
+        character(0)
+      }
+    },
+    error = function(e) {
       character(0)
     }
-  }, error = function(e) {
-    character(0)
-  })
+  )
 
   result
 }

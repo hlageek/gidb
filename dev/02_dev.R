@@ -25,6 +25,7 @@ golem::add_module(name = "data_preview") # Name of the module
 golem::add_module(name = "game_card") # Name of the module
 golem::add_module(name = "item") # Name of the module
 golem::add_module(name = "game_item") # Name of the module
+golem::add_module(name = "tags") # Name of the module
 
 ## Add helper functions ----
 ## Creates fct_* and utils_*

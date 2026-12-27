@@ -72,6 +72,12 @@ mod_game_editor_ui <- function(id) {
               title = "Core info",
               value = "core",
               uiOutput(ns("panel_info_ui"), class = "game-identifiers")
+            ),
+            bslib::accordion_panel(
+              icon = bsicons::bs_icon("tags"),
+              title = "Tags",
+              value = "tags",
+              mod_tags_ui(ns("tags_1"))
             )
           )
         )
@@ -282,6 +288,14 @@ mod_game_editor_server <- function(id, pool, user) {
         )
       )
     })
+
+    # Tags UI -----
+
+    mod_tags_server(
+      "tags_1",
+      pool = pool,
+      gidb_id = reactive(input$game)
+    )
 
     # A rolled up accordion panel is display:none, and shiny does not render an
     # output while it is hidden. The fields would then only be created once the

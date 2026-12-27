@@ -202,6 +202,83 @@
       .preview-pill.pill-id        { background: #f8d7da; color: #58151c; font-family: monospace; }
       .preview-pill.pill-id:hover  { background: #f1aeb5; }
 
+      /* ── Tags: inline category labels and pills, add action below ── */
+      .game-tags-display {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+      .game-tags-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem 0.85rem;
+        width: 100%;
+      }
+      .game-tag-category {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+        min-width: 0;
+      }
+      .game-tag-category-name {
+        color: #6c757d;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        overflow-wrap: anywhere;
+      }
+      .game-tag-category-name::after {
+        content: ":";
+      }
+      .game-tag-category .pill-wrap {
+        min-height: 0;
+      }
+      .game-tag-category .preview-pill {
+        max-width: 100%;
+      }
+      .game-tag-item {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+      }
+      .game-tag-remove {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 0;
+        height: 1.5rem;
+        margin-left: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #6c757d;
+        cursor: pointer;
+        opacity: 0;
+        overflow: hidden;
+        pointer-events: none;
+        transition: width 0.15s ease, margin-left 0.15s ease,
+          opacity 0.15s ease, color 0.15s ease;
+      }
+      .game-tag-item:hover .game-tag-remove,
+      .game-tag-item:focus-within .game-tag-remove {
+        width: 1.5rem;
+        margin-left: 0.15rem;
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .game-tag-remove:hover,
+      .game-tag-remove:focus-visible {
+        color: #58151c;
+      }
+      .game-tags-empty {
+        color: #6c757d;
+        font-size: 0.875rem;
+      }
       /* ── Originator mini-table ── */
       .orig-table {
         width: 100%;
